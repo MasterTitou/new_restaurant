@@ -1,0 +1,186 @@
+---
+import MenuItem from "./MenuItem.astro";
+
+interface Props {
+  showAll?: boolean;
+}
+
+const { showAll = false } = Astro.props;
+
+const menuItems = [
+  {
+    name: "Le Classique",
+    description: "Double steak haché, cheddar fondant, cornichons, oignons, ketchup et moutarde sur pain brioché.",
+    price: "9,90€",
+    image: "/images/burger-classic.png",
+    badge: "Best Seller",
+    category: "burgers",
+  },
+  {
+    name: "Le Smash Gourmet",
+    description: "Smash patty croustillant, bacon fumé, cheddar affiné, oignons caramélisés, sauce maison.",
+    price: "12,90€",
+    image: "/images/hero-burger.png",
+    badge: "Nouveau",
+    category: "burgers",
+  },
+  {
+    name: "Le Bacon Fury",
+    description: "Steak juteux, bacon croustillant, pepper jack fondant, jalapeños grillés, sauce piquante maison.",
+    price: "13,50€",
+    image: "/images/burger-bacon.png",
+    category: "burgers",
+  },
+  {
+    name: "Le Chicken",
+    description: "Poulet pané croustillant, salade, tomate, sauce ranch crémeuse sur pain aux graines de sésame.",
+    price: "10,50€",
+    image: "/images/nuggets.png",
+    category: "burgers",
+  },
+  {
+    name: "Frites Maison",
+    description: "Frites fraîches coupées à la main, dorées et croustillantes, avec fleur de sel.",
+    price: "4,50€",
+    image: "/images/frites.png",
+    category: "accompagnements",
+  },
+  {
+    name: "Nuggets Dorés",
+    description: "10 nuggets de poulet panés maison, servis avec sauce honey mustard.",
+    price: "7,90€",
+    image: "/images/nuggets.png",
+    category: "accompagnements",
+  },
+  {
+    name: "Milkshake Chocolat",
+    description: "Milkshake onctueux au chocolat belge, chantilly maison et copeaux de chocolat.",
+    price: "6,50€",
+    image: "/images/milkshake.png",
+    category: "boissons",
+  },
+  {
+    name: "Cookie Géant",
+    description: "Cookie tiède aux pépites de chocolat fondantes, servi avec une boule de glace vanille.",
+    price: "5,90€",
+    image: "/images/cookie.png",
+    badge: "Nouveau",
+    category: "desserts",
+  },
+];
+
+const categories = [
+  { id: "all", label: "Tout" },
+  { id: "burgers", label: "Burgers" },
+  { id: "accompagnements", label: "Accompagnements" },
+  { id: "boissons", label: "Boissons" },
+  { id: "desserts", label: "Desserts" },
+];
+
+const displayItems = showAll ? menuItems : menuItems.slice(0, 4);
+---
+
+<section id="menu-section" class="relative py-(--spacing-section-mobile) sm:py-(--spacing-section) px-4">
+  <!-- Section background accent -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-amber/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto relative">
+    <!-- Section Header -->
+    <div class="text-center mb-10 sm:mb-14 reveal">
+      <span class="text-amber text-sm font-medium tracking-[0.3em] uppercase">Nos Créations</span>
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading text-cream mt-2 mb-4">
+        Le Menu
+      </h2>
+      <div class="w-16 h-0.5 bg-amber mx-auto"></div>
+    </div>
+
+    <!-- Category Filters (shown only on full menu page) -->
+    {showAll && (
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal" id="menu-filters">
+        {categories.map((cat) => (
+          <button
+            data-category={cat.id}
+            class:list={[
+              "menu-filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all duration-300",
+              cat.id === "all"
+                ? "bg-amber text-dark"
+                : "bg-dark-card border border-dark-border text-cream/60 hover:border-amber/40 hover:text-amber",
+            ]}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <!-- Menu Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="menu-grid">
+      {displayItems.map((item, i) => (
+        <div data-category={item.category}>
+          <MenuItem
+            name={item.name}
+            description={item.description}
+            price={item.price}
+            image={item.image}
+            badge={item.badge}
+            delay={Math.min(i + 1, 6)}
+          />
+        </div>
+      ))}
+    </div>
+
+    <!-- View Full Menu CTA (only on homepage) -->
+    {!showAll && (
+      <div class="text-center mt-10 reveal">
+        <a
+          href="/menu"
+          class="inline-flex items-center gap-2 bg-transparent border border-amber/40 hover:bg-amber hover:text-dark text-amber font-medium text-sm px-8 py-3 rounded-[var(--radius-button)] transition-all duration-300 group"
+        >
+          Voir tout le menu
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+{showAll && (
+  <script>
+    // Category filter functionality
+    const filterBtns = document.querySelectorAll(".menu-filter-btn");
+    const menuItems = document.querySelectorAll("#menu-grid > div");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const category = btn.getAttribute("data-category");
+
+        // Update active button styles
+        filterBtns.forEach((b) => {
+          b.classList.remove("bg-amber", "text-dark");
+          b.classList.add("bg-dark-card", "border", "border-dark-border", "text-cream/60");
+        });
+        btn.classList.add("bg-amber", "text-dark");
+        btn.classList.remove("bg-dark-card", "border", "border-dark-border", "text-cream/60");
+
+        // Filter items
+        menuItems.forEach((item) => {
+          const el = item as HTMLElement;
+          if (category === "all" || el.dataset.category === category) {
+            el.style.display = "";
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            requestAnimationFrame(() => {
+              el.style.transition = "opacity 0.4s, transform 0.4s";
+              el.style.opacity = "1";
+              el.style.transform = "translateY(0)";
+            });
+          } else {
+            el.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+)}

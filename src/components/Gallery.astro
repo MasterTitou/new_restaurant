@@ -1,0 +1,45 @@
+---
+// Gallery — Responsive masonry-style grid
+const images = [
+  { src: "/images/hero-burger.png", alt: "Smash burger gourmet", span: "col-span-1 row-span-2" },
+  { src: "/images/burger-classic.png", alt: "Burger classique double cheese", span: "col-span-1" },
+  { src: "/images/frites.png", alt: "Frites maison croustillantes", span: "col-span-1" },
+  { src: "/images/restaurant-interior.png", alt: "Ambiance intérieure du restaurant", span: "col-span-1 sm:col-span-2" },
+  { src: "/images/milkshake.png", alt: "Milkshake chocolat gourmand", span: "col-span-1" },
+  { src: "/images/nuggets.png", alt: "Nuggets dorés croustillants", span: "col-span-1" },
+];
+---
+
+<section id="gallery-section" class="relative py-(--spacing-section-mobile) sm:py-(--spacing-section) px-4">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section Header -->
+    <div class="text-center mb-10 sm:mb-14 reveal">
+      <span class="text-amber text-sm font-medium tracking-[0.3em] uppercase">Galerie</span>
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading text-cream mt-2 mb-4">
+        En <span class="text-amber">Images</span>
+      </h2>
+      <div class="w-16 h-0.5 bg-amber mx-auto"></div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 auto-rows-[180px] sm:auto-rows-[220px]">
+      {images.map((img, i) => (
+        <div
+          class={`reveal delay-${Math.min(i + 1, 6)} ${img.span} group relative rounded-[var(--radius-card)] overflow-hidden cursor-pointer`}
+        >
+          <img
+            src={img.src}
+            alt={img.alt}
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-all duration-500 flex items-center justify-center">
+            <svg class="w-8 h-8 text-cream opacity-0 group-hover:opacity-100 transition-all duration-500 scale-50 group-hover:scale-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,114 @@
+---
+// HeroZoom — Scroll Zoom-in Transition Effect
+// The hero image scales up as the user scrolls, creating a "zoom through" effect
+// that reveals the menu section below
+---
+
+<section id="hero-zoom" class="relative">
+  <!-- Sticky container for the zoom effect -->
+  <div class="h-[200vh]">
+    <div id="hero-sticky" class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+      <!-- Background image that zooms -->
+      <div id="hero-image-wrapper" class="absolute inset-0 will-change-transform">
+        <img
+          src="/images/hero-burger.png"
+          alt="Burger gourmet artisanal BURGERHOUSE"
+          class="w-full h-full object-cover"
+          fetchpriority="high"
+        />
+        <!-- Dark overlay that fades out during zoom -->
+        <div id="hero-overlay" class="absolute inset-0 bg-gradient-to-b from-dark/40 via-dark/20 to-dark/80"></div>
+      </div>
+
+      <!-- Hero content that fades out during zoom -->
+      <div id="hero-content" class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-amber/10 border border-amber/30 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
+          <span class="text-amber text-xs font-medium tracking-widest uppercase">Ouvert maintenant</span>
+        </div>
+
+        <h1 class="text-5xl sm:text-7xl md:text-8xl font-heading text-cream leading-none mb-4 tracking-wider">
+          Le Goût<br />
+          <span class="text-amber">Authentique</span>
+        </h1>
+
+        <p class="text-cream/70 text-base sm:text-lg md:text-xl max-w-xl mx-auto mb-8 font-light leading-relaxed">
+          Des burgers artisanaux préparés avec passion, des ingrédients frais sélectionnés et une cuisson parfaite sur notre grill.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="/menu"
+            class="w-full sm:w-auto bg-amber hover:bg-amber-light text-dark font-bold text-base px-8 py-3.5 rounded-[var(--radius-button)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(245,158,11,0.5)]"
+          >
+            Voir le Menu
+          </a>
+          <a
+            href="#about-section"
+            class="w-full sm:w-auto border border-cream/30 hover:border-amber text-cream hover:text-amber font-medium text-base px-8 py-3.5 rounded-[var(--radius-button)] transition-all duration-300"
+          >
+            Notre Histoire
+          </a>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="mt-12 flex flex-col items-center gap-2 animate-bounce">
+          <span class="text-cream/40 text-xs tracking-widest uppercase">Scrollez</span>
+          <svg class="w-5 h-5 text-amber/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Vignette edges -->
+      <div class="absolute inset-0 pointer-events-none shadow-[inset_0_0_150px_rgba(0,0,0,0.8)]"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Scroll Zoom-in Effect
+  // Uses requestAnimationFrame for smooth performance
+  const heroImageWrapper = document.getElementById("hero-image-wrapper");
+  const heroContent = document.getElementById("hero-content");
+  const heroOverlay = document.getElementById("hero-overlay");
+  const heroZoom = document.getElementById("hero-zoom");
+
+  if (heroImageWrapper && heroContent && heroOverlay && heroZoom) {
+    let ticking = false;
+
+    const handleScroll = () => {
+      const rect = heroZoom.getBoundingClientRect();
+      const sectionHeight = heroZoom.offsetHeight;
+      const scrolled = -rect.top;
+      const progress = Math.max(0, Math.min(1, scrolled / (sectionHeight - window.innerHeight)));
+
+      // Image zoom: scale from 1 to 2.5
+      const scale = 1 + progress * 1.5;
+      heroImageWrapper.style.transform = `scale(${scale})`;
+
+      // Content fade out
+      const contentOpacity = Math.max(0, 1 - progress * 3);
+      const contentTranslate = progress * -60;
+      heroContent.style.opacity = String(contentOpacity);
+      heroContent.style.transform = `translateY(${contentTranslate}px)`;
+
+      // Overlay darkens as we zoom
+      const overlayOpacity = 0.3 + progress * 0.7;
+      heroOverlay.style.background = `radial-gradient(circle at center, rgba(10,10,10,${overlayOpacity * 0.5}) 0%, rgba(10,10,10,${overlayOpacity}) 100%)`;
+
+      ticking = false;
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(handleScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Initial call
+    handleScroll();
+  }
+</script>

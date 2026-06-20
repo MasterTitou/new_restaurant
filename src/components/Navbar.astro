@@ -1,0 +1,144 @@
+---
+const currentPath = Astro.url.pathname;
+const navLinks = [
+  { href: "/", label: "Accueil" },
+  { href: "/menu", label: "Menu" },
+  { href: "/about", label: "Notre Histoire" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<!-- Navbar -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      <!-- Logo -->
+      <a href="/" id="nav-logo" class="flex items-center gap-2 group">
+        <span class="text-amber text-3xl sm:text-4xl font-heading tracking-wider">🍔</span>
+        <span class="text-cream text-xl sm:text-2xl font-heading tracking-widest group-hover:text-amber transition-colors duration-300">BURGERHOUSE</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "text-sm font-medium tracking-wide uppercase transition-colors duration-300 relative",
+              currentPath === link.href
+                ? "text-amber"
+                : "text-cream/70 hover:text-amber",
+            ]}
+          >
+            {link.label}
+            {currentPath === link.href && (
+              <span class="absolute -bottom-1 left-0 right-0 h-0.5 bg-amber rounded-full" />
+            )}
+          </a>
+        ))}
+        <a
+          href="/menu"
+          class="bg-amber hover:bg-amber-light text-dark font-semibold text-sm px-5 py-2.5 rounded-[var(--radius-button)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)]"
+        >
+          Commander
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 group"
+        aria-label="Menu de navigation"
+        aria-expanded="false"
+      >
+        <span id="bar1" class="block w-6 h-0.5 bg-cream transition-all duration-300 origin-center"></span>
+        <span id="bar2" class="block w-6 h-0.5 bg-cream transition-all duration-300"></span>
+        <span id="bar3" class="block w-6 h-0.5 bg-cream transition-all duration-300 origin-center"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 glass-strong flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-all duration-500"
+>
+  {navLinks.map((link, i) => (
+    <a
+      href={link.href}
+      class:list={[
+        "mobile-nav-link text-4xl font-heading tracking-widest transition-all duration-300 translate-y-8 opacity-0",
+        currentPath === link.href ? "text-amber" : "text-cream hover:text-amber",
+      ]}
+      style={`transition-delay: ${(i + 1) * 0.1}s`}
+    >
+      {link.label}
+    </a>
+  ))}
+  <a
+    href="/menu"
+    class="mobile-nav-link mt-4 bg-amber hover:bg-amber-light text-dark font-bold text-lg px-8 py-3 rounded-[var(--radius-button)] translate-y-8 opacity-0 transition-all duration-300"
+    style="transition-delay: 0.5s"
+  >
+    Commander
+  </a>
+</div>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById("mobile-menu-btn")!;
+  const mobileMenu = document.getElementById("mobile-menu")!;
+  const bar1 = document.getElementById("bar1")!;
+  const bar2 = document.getElementById("bar2")!;
+  const bar3 = document.getElementById("bar3")!;
+  const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+  let isOpen = false;
+
+  menuBtn.addEventListener("click", () => {
+    isOpen = !isOpen;
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+    if (isOpen) {
+      mobileMenu.classList.remove("opacity-0", "pointer-events-none");
+      mobileMenu.classList.add("opacity-100", "pointer-events-auto");
+      bar1.style.transform = "rotate(45deg) translateY(4px)";
+      bar2.style.opacity = "0";
+      bar3.style.transform = "rotate(-45deg) translateY(-4px)";
+      document.body.style.overflow = "hidden";
+
+      mobileNavLinks.forEach((link) => {
+        link.classList.remove("translate-y-8", "opacity-0");
+        link.classList.add("translate-y-0", "opacity-100");
+      });
+    } else {
+      mobileMenu.classList.add("opacity-0", "pointer-events-none");
+      mobileMenu.classList.remove("opacity-100", "pointer-events-auto");
+      bar1.style.transform = "";
+      bar2.style.opacity = "";
+      bar3.style.transform = "";
+      document.body.style.overflow = "";
+
+      mobileNavLinks.forEach((link) => {
+        link.classList.add("translate-y-8", "opacity-0");
+        link.classList.remove("translate-y-0", "opacity-100");
+      });
+    }
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById("navbar")!;
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+
+    if (scrollY > 80) {
+      navbar.classList.add("glass-strong", "shadow-lg");
+    } else {
+      navbar.classList.remove("glass-strong", "shadow-lg");
+    }
+
+    lastScroll = scrollY;
+  });
+</script>

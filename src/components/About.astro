@@ -1,0 +1,85 @@
+---
+// About Section — Split layout with image and animated counters
+---
+
+<section id="about-section" class="relative py-(--spacing-section-mobile) sm:py-(--spacing-section) px-4 overflow-hidden">
+  <!-- Background accent -->
+  <div class="absolute -right-40 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-grill-red/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <!-- Text side -->
+      <div class="order-2 lg:order-1">
+        <div class="reveal">
+          <span class="text-amber text-sm font-medium tracking-[0.3em] uppercase">Notre Histoire</span>
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading text-cream mt-2 mb-6">
+            Depuis 2018,<br />la Passion du <span class="text-amber">Burger</span>
+          </h2>
+        </div>
+
+        <div class="reveal delay-1">
+          <p class="text-cream/60 text-base sm:text-lg leading-relaxed mb-4">
+            Chez BURGERHOUSE, chaque burger est une œuvre d'art. Nous sélectionnons les meilleurs ingrédients locaux, nos steaks sont hachés chaque matin et nos sauces sont préparées maison.
+          </p>
+          <p class="text-cream/60 text-base sm:text-lg leading-relaxed mb-8">
+            Notre philosophie est simple : un pain brioché doré à la perfection, une viande juteuse et grillée au charbon de bois, des ingrédients frais du marché. Le tout servi avec amour et passion.
+          </p>
+        </div>
+
+        <!-- Counters -->
+        <div class="grid grid-cols-3 gap-4 reveal delay-2">
+          <div class="text-center p-3 sm:p-4 rounded-[var(--radius-card)] bg-dark-card border border-dark-border">
+            <span class="block text-2xl sm:text-3xl font-heading text-amber" data-counter="50000">50K+</span>
+            <span class="text-cream/40 text-xs sm:text-sm mt-1 block">Burgers servis</span>
+          </div>
+          <div class="text-center p-3 sm:p-4 rounded-[var(--radius-card)] bg-dark-card border border-dark-border">
+            <span class="block text-2xl sm:text-3xl font-heading text-amber">7</span>
+            <span class="text-cream/40 text-xs sm:text-sm mt-1 block">Ans d'expérience</span>
+          </div>
+          <div class="text-center p-3 sm:p-4 rounded-[var(--radius-card)] bg-dark-card border border-dark-border">
+            <span class="block text-2xl sm:text-3xl font-heading text-amber">4.8</span>
+            <span class="text-cream/40 text-xs sm:text-sm mt-1 block">Note Google</span>
+          </div>
+        </div>
+
+        <div class="mt-8 reveal delay-3">
+          <a
+            href="/about"
+            class="inline-flex items-center gap-2 text-amber hover:text-amber-light font-medium text-sm transition-colors duration-300 group"
+          >
+            En savoir plus
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Image side -->
+      <div class="order-1 lg:order-2 reveal-right">
+        <div class="relative">
+          <img
+            src="/images/restaurant-interior.png"
+            alt="Intérieur du restaurant BURGERHOUSE"
+            class="w-full rounded-[var(--radius-card)] shadow-2xl"
+            loading="lazy"
+          />
+          <!-- Decorative border -->
+          <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-amber/20 rounded-[var(--radius-card)] -z-10"></div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-6 -left-3 sm:left-6 glass rounded-[var(--radius-card)] p-4 shadow-xl">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-amber/20 rounded-full flex items-center justify-center">
+                <span class="text-xl">🔥</span>
+              </div>
+              <div>
+                <span class="text-cream font-semibold text-sm block">Grill au charbon</span>
+                <span class="text-cream/40 text-xs">Cuisson authentique</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

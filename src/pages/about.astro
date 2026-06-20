@@ -1,0 +1,161 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Notre Histoire — BURGERHOUSE" description="Découvrez l'histoire de BURGERHOUSE, notre passion pour le burger artisanal, nos valeurs et notre engagement qualité depuis 2018.">
+  <Navbar />
+  <main>
+    <!-- Hero -->
+    <section class="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="/images/restaurant-interior.png" alt="Restaurant BURGERHOUSE" class="w-full h-full object-cover opacity-20" />
+        <div class="absolute inset-0 bg-gradient-to-b from-dark/60 via-dark/80 to-dark"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center relative">
+        <span class="text-amber text-sm font-medium tracking-[0.3em] uppercase">Depuis 2018</span>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-heading text-cream mt-2 mb-6">
+          Notre <span class="text-amber">Histoire</span>
+        </h1>
+        <p class="text-cream/60 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Tout a commencé par une passion simple : créer le burger parfait. Aujourd'hui, BURGERHOUSE est devenu une référence pour les amateurs de burgers artisanaux à Paris.
+        </p>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-(--spacing-section-mobile) sm:py-(--spacing-section) px-4">
+      <div class="max-w-3xl mx-auto">
+        <!-- Timeline items -->
+        <div class="relative">
+          <!-- Timeline line -->
+          <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-px bg-dark-border sm:-translate-x-px"></div>
+
+          <!-- 2018 -->
+          <div class="relative flex items-start gap-6 sm:gap-0 mb-16 reveal">
+            <div class="shrink-0 w-8 h-8 rounded-full bg-amber flex items-center justify-center z-10 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+              <span class="text-dark text-xs font-bold">1</span>
+            </div>
+            <div class="sm:w-[calc(50%-2rem)] sm:pr-8">
+              <span class="text-amber font-heading text-2xl">2018</span>
+              <h3 class="text-cream font-heading text-xl tracking-wide mt-1 mb-2">L'Ouverture</h3>
+              <p class="text-cream/50 text-sm leading-relaxed">
+                Deux amis passionnés de cuisine ouvrent le premier BURGERHOUSE dans un petit local du 12ème arrondissement. 30 couverts, un grill au charbon et une recette secrète de sauce maison.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2020 -->
+          <div class="relative flex items-start gap-6 sm:gap-0 mb-16 reveal">
+            <div class="shrink-0 w-8 h-8 rounded-full bg-amber flex items-center justify-center z-10 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+              <span class="text-dark text-xs font-bold">2</span>
+            </div>
+            <div class="sm:w-[calc(50%-2rem)] sm:ml-auto sm:pl-8">
+              <span class="text-amber font-heading text-2xl">2020</span>
+              <h3 class="text-cream font-heading text-xl tracking-wide mt-1 mb-2">La Révolution Smash</h3>
+              <p class="text-cream/50 text-sm leading-relaxed">
+                Introduction du smash burger dans notre carte. Le bouche-à-oreille explose sur les réseaux sociaux. Notre file d'attente devient légendaire.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2022 -->
+          <div class="relative flex items-start gap-6 sm:gap-0 mb-16 reveal">
+            <div class="shrink-0 w-8 h-8 rounded-full bg-amber flex items-center justify-center z-10 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+              <span class="text-dark text-xs font-bold">3</span>
+            </div>
+            <div class="sm:w-[calc(50%-2rem)] sm:pr-8">
+              <span class="text-amber font-heading text-2xl">2022</span>
+              <h3 class="text-cream font-heading text-xl tracking-wide mt-1 mb-2">L'Agrandissement</h3>
+              <p class="text-cream/50 text-sm leading-relaxed">
+                Déménagement dans notre local actuel : 80 places assises, une cuisine ouverte, et une décoration industrielle signée. Le concept BURGERHOUSE prend forme.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2025 -->
+          <div class="relative flex items-start gap-6 sm:gap-0 reveal">
+            <div class="shrink-0 w-8 h-8 rounded-full bg-amber flex items-center justify-center z-10 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+              <span class="text-dark text-xs font-bold">4</span>
+            </div>
+            <div class="sm:w-[calc(50%-2rem)] sm:ml-auto sm:pl-8">
+              <span class="text-amber font-heading text-2xl">Aujourd'hui</span>
+              <h3 class="text-cream font-heading text-xl tracking-wide mt-1 mb-2">L'Aventure Continue</h3>
+              <p class="text-cream/50 text-sm leading-relaxed">
+                Plus de 50 000 burgers servis, une communauté fidèle et une note de 4.8/5 sur Google. Et ce n'est que le début — de nouveaux projets arrivent bientôt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="py-(--spacing-section-mobile) sm:py-(--spacing-section) px-4 bg-dark-light">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 sm:mb-14 reveal">
+          <span class="text-amber text-sm font-medium tracking-[0.3em] uppercase">Nos Valeurs</span>
+          <h2 class="text-4xl sm:text-5xl font-heading text-cream mt-2 mb-4">
+            Ce Qui Nous <span class="text-amber">Définit</span>
+          </h2>
+          <div class="w-16 h-0.5 bg-amber mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="reveal delay-1 glass rounded-[var(--radius-card)] p-6 sm:p-8 text-center group hover:border-amber/30 transition-all duration-500">
+            <div class="w-16 h-16 bg-amber/10 rounded-full flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-500">
+              <span class="text-3xl">🥩</span>
+            </div>
+            <h3 class="text-cream font-heading text-xl tracking-wide mb-3">Qualité Premium</h3>
+            <p class="text-cream/50 text-sm leading-relaxed">
+              Viande 100% française, pain artisanal boulanger, légumes frais du marché. Aucun compromis sur la qualité.
+            </p>
+          </div>
+
+          <div class="reveal delay-2 glass rounded-[var(--radius-card)] p-6 sm:p-8 text-center group hover:border-amber/30 transition-all duration-500">
+            <div class="w-16 h-16 bg-amber/10 rounded-full flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-500">
+              <span class="text-3xl">🔥</span>
+            </div>
+            <h3 class="text-cream font-heading text-xl tracking-wide mb-3">Grill au Charbon</h3>
+            <p class="text-cream/50 text-sm leading-relaxed">
+              Une cuisson traditionnelle au charbon de bois qui donne à nos burgers ce goût fumé incomparable.
+            </p>
+          </div>
+
+          <div class="reveal delay-3 glass rounded-[var(--radius-card)] p-6 sm:p-8 text-center group hover:border-amber/30 transition-all duration-500 sm:col-span-2 lg:col-span-1">
+            <div class="w-16 h-16 bg-amber/10 rounded-full flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-500">
+              <span class="text-3xl">❤️</span>
+            </div>
+            <h3 class="text-cream font-heading text-xl tracking-wide mb-3">Fait avec Passion</h3>
+            <p class="text-cream/50 text-sm leading-relaxed">
+              Chaque burger est préparé à la commande par notre équipe passionnée. C'est ça, l'esprit BURGERHOUSE.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-(--spacing-section-mobile) sm:py-(--spacing-section) px-4">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <h2 class="text-4xl sm:text-5xl font-heading text-cream mb-4">
+          Prêt à <span class="text-amber">Goûter</span> ?
+        </h2>
+        <p class="text-cream/50 text-base sm:text-lg mb-8 max-w-xl mx-auto">
+          Venez découvrir nos créations artisanales. Sur place, à emporter ou en livraison.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/menu" class="w-full sm:w-auto bg-amber hover:bg-amber-light text-dark font-bold text-base px-8 py-3.5 rounded-[var(--radius-button)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(245,158,11,0.5)]">
+            Voir le Menu
+          </a>
+          <a href="/contact" class="w-full sm:w-auto border border-cream/30 hover:border-amber text-cream hover:text-amber font-medium text-base px-8 py-3.5 rounded-[var(--radius-button)] transition-all duration-300">
+            Nous Contacter
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

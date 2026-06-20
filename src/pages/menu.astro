@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import MenuSection from "../components/MenuSection.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Menu — BURGERHOUSE" description="Découvrez notre carte complète : burgers artisanaux, accompagnements croustillants, milkshakes gourmands et bien plus. Faits maison avec des ingrédients frais.">
+  <Navbar />
+  <main>
+    <!-- Page Header -->
+    <section class="pt-28 sm:pt-36 pb-8 sm:pb-12 px-4">
+      <div class="max-w-6xl mx-auto text-center">
+        <span class="text-amber text-sm font-medium tracking-[0.3em] uppercase">Faits maison</span>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-heading text-cream mt-2 mb-4">
+          Notre <span class="text-amber">Menu</span>
+        </h1>
+        <p class="text-cream/50 text-base sm:text-lg max-w-xl mx-auto">
+          Chaque burger est préparé à la commande avec des ingrédients frais et locaux. Trouvez votre bonheur parmi nos créations.
+        </p>
+      </div>
+    </section>
+
+    <MenuSection showAll={true} />
+  </main>
+  <Footer />
+</Layout>

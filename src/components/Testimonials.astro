@@ -1,0 +1,109 @@
+---
+// Testimonials — Horizontal scrollable carousel with snap
+const testimonials = [
+  {
+    name: "Marie L.",
+    rating: 5,
+    text: "Les meilleurs burgers de la ville ! Le Smash Gourmet est une tuerie absolue. L'ambiance est top et le service au top. On y retourne chaque semaine.",
+    date: "Il y a 2 semaines",
+  },
+  {
+    name: "Thomas D.",
+    rating: 5,
+    text: "Enfin un vrai burger artisanal ! La viande est incroyablement juteuse et le pain brioché fait maison est parfait. Les frites maison sont excellentes aussi.",
+    date: "Il y a 1 mois",
+  },
+  {
+    name: "Sophie M.",
+    rating: 4,
+    text: "Cadre super sympa avec les néons et le style industriel. Le milkshake chocolat est à tomber par terre. Je recommande vivement !",
+    date: "Il y a 3 semaines",
+  },
+  {
+    name: "Lucas B.",
+    rating: 5,
+    text: "J'ai testé pas mal de burger shops et celui-ci est de loin le meilleur. La qualité des ingrédients se sent dès la première bouchée. 10/10 !",
+    date: "Il y a 1 semaine",
+  },
+  {
+    name: "Emma R.",
+    rating: 5,
+    text: "Commande en ligne rapide, livraison toujours chaude. Le Classic est devenu mon comfort food préféré. Merci BURGERHOUSE !",
+    date: "Il y a 5 jours",
+  },
+];
+
+function renderStars(count: number) {
+  return "★".repeat(count) + "☆".repeat(5 - count);
+}
+---
+
+<section id="testimonials-section" class="relative py-(--spacing-section-mobile) sm:py-(--spacing-section) overflow-hidden">
+  <!-- Background accent -->
+  <div class="absolute left-1/2 -translate-x-1/2 top-0 w-[800px] h-[400px] bg-amber/3 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-4">
+    <!-- Section Header -->
+    <div class="text-center mb-10 sm:mb-14 reveal">
+      <span class="text-amber text-sm font-medium tracking-[0.3em] uppercase">Témoignages</span>
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading text-cream mt-2 mb-4">
+        Ce Qu'ils <span class="text-amber">Disent</span>
+      </h2>
+      <div class="w-16 h-0.5 bg-amber mx-auto"></div>
+    </div>
+  </div>
+
+  <!-- Scrollable carousel (full-width) -->
+  <div
+    class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory px-4 sm:px-8 pb-4 scrollbar-hide"
+    style="scroll-padding: 1rem; -ms-overflow-style: none; scrollbar-width: none;"
+  >
+    <!-- Spacer for center alignment -->
+    <div class="shrink-0 w-[calc((100vw-72rem)/2)] hidden xl:block"></div>
+
+    {testimonials.map((t, i) => (
+      <div class={`reveal shrink-0 w-[85vw] sm:w-[380px] snap-center delay-${Math.min(i + 1, 6)}`}>
+        <div class="glass rounded-[var(--radius-card)] p-6 sm:p-7 h-full flex flex-col">
+          <!-- Stars -->
+          <div class="text-amber text-lg tracking-wider mb-3">
+            {renderStars(t.rating)}
+          </div>
+
+          <!-- Quote -->
+          <p class="text-cream/70 text-sm sm:text-base leading-relaxed flex-1 mb-5">
+            "{t.text}"
+          </p>
+
+          <!-- Author -->
+          <div class="flex items-center gap-3 pt-4 border-t border-dark-border">
+            <div class="w-10 h-10 rounded-full bg-amber/20 flex items-center justify-center">
+              <span class="text-amber font-heading text-lg">{t.name.charAt(0)}</span>
+            </div>
+            <div>
+              <span class="text-cream font-medium text-sm block">{t.name}</span>
+              <span class="text-cream/30 text-xs">{t.date}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+
+    <!-- Spacer -->
+    <div class="shrink-0 w-[calc((100vw-72rem)/2)] hidden xl:block"></div>
+  </div>
+
+  <!-- Google review badge -->
+  <div class="text-center mt-8 reveal">
+    <div class="inline-flex items-center gap-2 glass rounded-full px-5 py-2.5">
+      <span class="text-amber font-heading text-xl">4.8</span>
+      <span class="text-amber text-sm">★★★★★</span>
+      <span class="text-cream/40 text-sm">sur Google</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+</style>
