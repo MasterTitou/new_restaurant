@@ -10,12 +10,27 @@
     <div id="hero-sticky" class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
       <!-- Background image that zooms -->
       <div id="hero-image-wrapper" class="absolute inset-0 will-change-transform">
-        <img
-          src="/images/hero-burger.png"
-          alt="Burger gourmet artisanal BURGERHOUSE"
-          class="w-full h-full object-cover"
-          fetchpriority="high"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/images/sm/hero-burger.webp 640w, /images/hero-burger.webp 1024w"
+            sizes="100vw"
+          />
+          <source
+            type="image/png"
+            srcset="/images/sm/hero-burger.png 640w, /images/hero-burger.png 1024w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/hero-burger.png"
+            alt="Burger gourmet artisanal BURGERHOUSE"
+            class="w-full h-full object-cover"
+            width="1024"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <!-- Dark overlay that fades out during zoom -->
         <div id="hero-overlay" class="absolute inset-0 bg-gradient-to-b from-dark/40 via-dark/20 to-dark/80"></div>
       </div>

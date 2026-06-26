@@ -26,12 +26,27 @@ const { name, description, price, image, badge, delay = 0 } = Astro.props;
 
   <!-- Image -->
   <div class="relative h-44 sm:h-48 overflow-hidden">
-    <img
-      src={image}
-      alt={name}
-      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-      loading="lazy"
-    />
+    <picture>
+      <source
+        type="image/webp"
+        srcset={`${image.replace('.png', '.webp').replace('/images/', '/images/sm/')} 640w, ${image.replace('.png', '.webp')} 1024w`}
+        sizes="(max-width: 640px) 100vw, 400px"
+      />
+      <source
+        type="image/png"
+        srcset={`${image.replace('/images/', '/images/sm/')} 640w, ${image} 1024w`}
+        sizes="(max-width: 640px) 100vw, 400px"
+      />
+      <img
+        src={image}
+        alt={name}
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        width="640"
+        height="640"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
     <div class="absolute inset-0 bg-gradient-to-t from-dark-card via-transparent to-transparent"></div>
   </div>
 

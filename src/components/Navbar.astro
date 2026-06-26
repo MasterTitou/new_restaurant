@@ -126,11 +126,11 @@ const navLinks = [
     }
   });
 
-  // Navbar scroll effect
+  // Navbar scroll effect (throttled with rAF)
   const navbar = document.getElementById("navbar")!;
-  let lastScroll = 0;
+  let navTicking = false;
 
-  window.addEventListener("scroll", () => {
+  const handleNavScroll = () => {
     const scrollY = window.scrollY;
 
     if (scrollY > 80) {
@@ -139,6 +139,13 @@ const navLinks = [
       navbar.classList.remove("glass-strong", "shadow-lg");
     }
 
-    lastScroll = scrollY;
-  });
+    navTicking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!navTicking) {
+      requestAnimationFrame(handleNavScroll);
+      navTicking = true;
+    }
+  }, { passive: true });
 </script>

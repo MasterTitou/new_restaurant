@@ -58,12 +58,27 @@
       <!-- Image side -->
       <div class="order-1 lg:order-2 reveal-right">
         <div class="relative">
-          <img
-            src="/images/restaurant-interior.png"
-            alt="Intérieur du restaurant BURGERHOUSE"
-            class="w-full rounded-[var(--radius-card)] shadow-2xl"
-            loading="lazy"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/images/sm/restaurant-interior.webp 640w, /images/restaurant-interior.webp 1024w"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <source
+              type="image/png"
+              srcset="/images/sm/restaurant-interior.png 640w, /images/restaurant-interior.png 1024w"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <img
+              src="/images/restaurant-interior.png"
+              alt="Intérieur du restaurant BURGERHOUSE"
+              class="w-full rounded-[var(--radius-card)] shadow-2xl"
+              width="1024"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <!-- Decorative border -->
           <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-amber/20 rounded-[var(--radius-card)] -z-10"></div>
           <!-- Floating badge -->
